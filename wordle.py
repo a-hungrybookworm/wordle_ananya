@@ -1,14 +1,23 @@
+import random
+
+# list of all words
+words = ["apple", "ankle", "beast", "bread", "child", "chair", "dance", "dread", "eager", "earth", "fence", "green", "guide", "happy", "hello", "inert", "ivory", "joker", "juice", "knees", "knife", "lemon", "maybe", "money", "music"
+"night", "noble", "north", "olive", "ocean", "opera", "peach", "piano", "plant", "quiet", "radio", "react", "river", "stone", "shine", "sight", "tiger", "third", "under", "urban", "voice", "vegan", "world", "water", "youth", "zebra"]
+
+# picking a word
+word = words[random.randint(0, 49)]
+global your_word
+
 # ANSI codes for formatting strings
 red = "\033[31m"
 escape = "\033[0m"
 green = "\033[32m"
 
-# word has to be in lowercase
-word = "dumbo" 
-global your_word
+# introduction
+print("Hey there, traveller to this corner of the universe!")
+print("You just found yourselves a wordle (the copyrightes version of the New York Times game) - ")
 
-
-for x in range(5):
+for x in range(6):
     print(f"Trial number: {x + 1}")                     
 
     your_word = input("Enter a word: ").lower()
@@ -16,11 +25,15 @@ for x in range(5):
     # make sure word has 5 letters
     if len(your_word) > 5:
         print("Sorry, too long")
-        running = False
+        x -=1
         continue                                      
     elif len(your_word) < 5:
         print("Sorry, too short")
-        running = False
+        x -=1
+        continue
+    elif your_word not in words:
+        print("Is your spelling right?")
+        x -=1
         continue
 
     #saves each letter of your word as a string
@@ -61,13 +74,15 @@ for x in range(5):
     elif let5 in word:
         let5 = f"{red}{let5}{escape}" 
 
+    print(let1 + "  " + let2 + "  " + let3 + "  " + let4 + "  " + let5)
+
     if your_word == word:
         print("Woohoo! YOU WON")
         break
-    print(let1 + "  " + let2 + "  " + let3 + "  " + let4 + "  " + let5)
     
 if your_word != word:
-    print("You lost")
+    print("You lost :(")
+    print("The word was \"" + word + "\".")
 
        
 
